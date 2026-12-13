@@ -1,0 +1,18 @@
+<launch>
+  <!-- Headless Star-Searcher demo: Gazebo server (no GUI) + UAV + search planner.
+       Same nodes as env_simulation.launch, uav_simulation.launch and
+       search_map1.launch / search_map2.launch, with gui:=false. -->
+  <arg name="world" default="MAP1" />
+
+  <include file="$(find exploration_manager)/launch/env_simulator.xml">
+    <arg name="world_name" value="$(find fuae_gazebo)/worlds/$(arg world).world" />
+    <arg name="gui" value="false" />
+  </include>
+  <node pkg="gazebo_map_generator" name="random_obstacle" type="random_obstacle" output="log" />
+
+  <include file="$(find exploration_manager)/launch/uav_simulation.launch" />
+
+  <include if="$(eval world == 'MAP1')" file="$(find exploration_manager)/launch/search_map1.launch" />
+  <include if="$(eval world == 'MAP2')" file="$(find exploration_manager)/launch/search_map2.launch" />
+
+</launch>
